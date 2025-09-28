@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Heart Disease Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+    <div class="container">
+        <div class="headings">
+            <i class="fa-solid fa-heart-pulse" style="color: #e40707;"></i>
+            <h1>Heart Disease Checker</h1>
+        </div>
+        <form id="form" method="POST" action="/">
+            <div class="form-row">
+                <label for="age">Age</label>
+                <input type="number" placeholder='Enter your age' id="age" name="age" required min="1" />
+            </div>
+
+            <div class="form-row">
+                <label for="cholesterol">Cholesterol</label>
+                <input type="number" id="cholesterol" placeholder='Enter your cholesterol' name="cholesterol" required min="1" />
+            </div>
+
+            <div class="form-row">
+                <label for="bp">Resting BP</label>
+                <input type="number" id="bp" placeholder='Enter your BP' name="bp" required min="1" />
+            </div>
+
+            <div class="form-row">
+                <label for="hr">Max HR</label>
+                <input type="number" id="hr" placeholder='Enter your max HR' name="hr" required min="1" />
+            </div>
+
+            <div class="form-row">
+                <label for="cp">Chest Pain Type</label>
+                <select id="cp" name="cp" class="select" required>
+                    <option value="" disabled selected>Select chest pain type</option>
+                    <option value="ATA">ATA</option>
+                    <option value="NAP">NAP</option>
+                    <option value="ASY">ASY</option>
+                    <option value="TA">TA</option>
+                </select>
+            </div>
+
+            <button type="submit">PREDICT</button>
+        </form>
+
+        <div class="output">
+            Risk: {% if ans %}
+                <h3 class="ans">{{  ans  }}</h3>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
